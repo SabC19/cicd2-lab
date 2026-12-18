@@ -74,6 +74,12 @@ jobs:
           curl -sf http://localhost:8080/cicd2/api/products | grep "Laptop"
           curl -sf http://localhost:8080/cicd2/api/products | grep "Tablet"
 
+          echo "Testing new feature in index.jsp..."
+          url -sf http://localhost:8080/cicd2/index.jsp | grep "Monitor Added"
+
+          echo "Testing new product in /cicd2/api/products..."
+           curl -sf http://localhost:8080/cicd2/api/products | grep "Monitor"
+
 
   deploy-aws:
     needs: test-war
